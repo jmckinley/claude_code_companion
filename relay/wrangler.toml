@@ -1,0 +1,41 @@
+name = "claude-companion-relay"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+
+[vars]
+APP_URL = "https://claude-companion.pages.dev"
+STRIPE_PUBLISHABLE_KEY = "pk_test_51SGlZrBboGyeycJCT3W0LpVOqBg6q1348dzH5suP7zJun7zIN8XXAmJdcwUuQmUT0I1d9rvRs38XpIlOVkL7iPTZ00y0hpJ7zF"
+SUPABASE_URL = "https://evuesugeogfpavotzwqc.supabase.co"
+SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV2dWVzdWdlb2dmcGF2b3R6d3FjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjAxMDY3ODYsImV4cCI6MjA3NTY4Mjc4Nn0.GyzcSb6HalEQYZLD0CTpesovWd8ktWozSMkM738q0sY"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "claude-companion-db"
+database_id = "6fa11a12-2b71-4e87-90f2-3f27c740c39f"
+
+[[r2_buckets]]
+binding = "STORAGE"
+bucket_name = "claude-companion-storage"
+
+[[durable_objects.bindings]]
+name = "SESSION"
+class_name = "SessionDurableObject"
+script_name = "claude-companion-relay"
+
+[[durable_objects.bindings]]
+name = "ANALYTICS"
+class_name = "AnalyticsDurableObject"
+script_name = "claude-companion-relay"
+
+[[durable_objects.bindings]]
+name = "DEVICE"
+class_name = "DeviceDurableObject"
+script_name = "claude-companion-relay"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SessionDurableObject", "AnalyticsDurableObject"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["DeviceDurableObject"]
